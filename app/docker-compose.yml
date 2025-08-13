@@ -1,0 +1,31 @@
+version: "3.8"
+services:
+  springboot:
+    image: demo-app
+    container_name: mi-springboot
+    ports:
+      - "8088:8080" # Exponemos el puerto 8088 del host al puerto 8080 del contenedor
+    depends_on:
+      - mariadb-development
+    restart: unless-stopped
+
+    # Configuración opcional para Spring, pero no se usa en este caso porque
+    # ya tienes configurado `application.properties`
+
+  mariadb-development:
+    image: mariadb:latest
+    container_name: un-mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: 12345
+      MARIADB_DATABASE: accenture
+      MARIADB_USER: root
+      MARIADB_PASSWORD: 12345
+    ports:
+      - "3308:3306" # Exponemos el puerto 3306 para que pueda conectarse usando localhost
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:
+    external: false
